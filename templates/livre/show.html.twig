@@ -9,5 +9,6 @@
     <p>Année : {{ livre.annee }}</p>
     <p>Catégorie : {{ livre.categorie.nom }}</p>
     <p>Résumé : {{ livre.resume | default('Aucun résumé') }}</p>
+    <a href="{{ path('livre_edit', {id: livre.id}) }}">Modifier</a>
     <a href="{{ path('livre_index') }}">Retour à la liste</a>
 {% endblock %}

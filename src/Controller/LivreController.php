@@ -49,4 +49,30 @@ class LivreController extends AbstractController
             'livre' => $livre
         ]);
     }
+
+    #[Route('/livres/{id}/modifier', name: 'livre_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(int $id, Request $request, LivreRepository $livreRepository, EntityManagerInterface $entityManager): Response
+    {
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            throw $this->createNotFoundException('Livre introuvable.');
+        }
+
+
+
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+            $this->addFlash('success', 'Livre modifié.');
+            return $this->redirectToRoute('livre_show', ['id' => $livre->getId()]);
+        }
+
+
+        return $this->render('livre/edit.html.twig', [
+            'form' => $form,
+            'livre' => $livre,
+        ]);
+    }
 }

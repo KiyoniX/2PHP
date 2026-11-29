@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}M.Livre{% endblock %}
+
+{% block body %}
+    <h2>Modifier livre</h2>
+
+    {{ form_start(form) }}
+    {{ form_row(form.titre) }}
+    {{ form_row(form.auteur) }}
+    {{ form_row(form.annee) }}
+    {{ form_row(form.resume) }}
+    {{ form_row(form.categorie) }}
+
+    <button type="submit">Modifier</button>
+    {{ form_end(form) }}
+    <a href="{{ path('livre_show', {id: livre.id}) }}">Annuler</a>
+{% endblock %}
+
+
