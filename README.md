@@ -1,12 +1,11 @@
 # Projet PHP
 
-PHP 8.4 ou plus, base SQLite.
+PHP 8.4 ou plus, base SQLite (créée par la migration).
 
 ## Commandes
 
 ```
 composer install
-php bin/console doctrine:database:create
 php bin/console doctrine:migrations:migrate
 symfony serve
 ```
