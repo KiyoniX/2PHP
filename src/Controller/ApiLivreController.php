@@ -7,7 +7,7 @@ use App\Repository\LivreRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
-
+use Doctrine\ORM\EntityManagerInterface;
 #[Route('/api/livres')]
 class ApiLivreController extends AbstractController
 {
@@ -44,5 +44,21 @@ class ApiLivreController extends AbstractController
         }
 
         return $this->json($this->livreVersTableau($livre), 200);
+    }
+
+    #[Route('/{id}', name: 'api_livre_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    public function delete(int $id, LivreRepository $livreRepository, EntityManagerInterface $entityManager): JsonResponse
+    {
+
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            return $this->json(['erreur' => 'Livre introuvable.'], 404);
+        }
+
+
+        $entityManager->remove($livre);
+        $entityManager->flush();
+
+        return new JsonResponse(null, 204);
     }
 }
