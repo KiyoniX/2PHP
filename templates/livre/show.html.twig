@@ -11,4 +11,9 @@
     <p>Résumé : {{ livre.resume | default('Aucun résumé') }}</p>
     <a href="{{ path('livre_edit', {id: livre.id}) }}">Modifier</a>
     <a href="{{ path('livre_index') }}">Retour à la liste</a>
+
+    <form method="post" action="{{ path('livre_delete', {id: livre.id}) }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ livre.id) }}">
+        <button type="submit">Supprimer</button>
+    </form>
 {% endblock %}

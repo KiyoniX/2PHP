@@ -75,4 +75,19 @@ class LivreController extends AbstractController
             'livre' => $livre,
         ]);
     }
+
+    #[Route('/livres/{id}/supprimer', name: 'livre_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(int $id, Request $request, LivreRepository $livreRepository, EntityManagerInterface $entityManager): Response
+    {
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            throw $this->createNotFoundException('Livre introuvable.');
+        }
+        if ($this->isCsrfTokenValid('supprimer' . $id, $request->request->get('_token'))) {
+            $entityManager->remove($livre);
+            $entityManager->flush();
+            $this->addFlash('success', 'Livre supprimé.');
+        }
+        return $this->redirectToRoute('livre_index');
+    }
 }
