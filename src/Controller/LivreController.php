@@ -38,4 +38,15 @@ class LivreController extends AbstractController
             'form' => $form
         ]);
     }
+
+    #[Route('/livres/{id}', name: 'livre_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(int $id, LivreRepository $livreRepository): Response
+    {
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            throw $this->createNotFoundException('Livre introuvable.');
+        } return $this->render('livre/show.html.twig', [
+            'livre' => $livre
+        ]);
+    }
 }
