@@ -35,7 +35,6 @@ class LivreType extends AbstractType
                 'choice_label' => 'nom',
                 'label' => 'Catégorie',
                 'placeholder' => 'Choisir une catégorie',
-                'required' => false,
             ]);
     }
 

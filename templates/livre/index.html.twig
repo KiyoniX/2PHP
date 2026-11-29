@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Livres{% endblock %}
+
+{% block body %}
+    <h2>Liste des livres</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Auteur</th>
+            <th>Catégorie</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for livre in livres %}
+            <tr>
+                <td>{{ livre.titre }}</td>
+                <td>{{ livre.auteur }}</td>
+                <td>{{ livre.categorie.nom }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="3">Aucun livre</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
