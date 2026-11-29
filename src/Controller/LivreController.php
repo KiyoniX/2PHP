@@ -6,6 +6,10 @@ use App\Repository\LivreRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Livre;
+use App\Form\LivreType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
 class LivreController extends AbstractController
 {
     #[Route('/livres', name: 'livre_index', methods: ['GET'])]
@@ -14,5 +18,24 @@ class LivreController extends AbstractController
         $livres = $livreRepository->findAll();
         return $this->render('livre/index.html.twig', [
             'livres' => $livres]);
+    }
+
+    #[Route('/livres/nouveau', name: 'livre_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $livre = new Livre();
+
+        $form = $this->createForm(LivreType::class, $livre);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($livre);
+            $entityManager->flush();
+            $this->addFlash('success', 'Livre créé.');
+            return $this->redirectToRoute('livre_index');
+        }
+        return $this->render('livre/new.html.twig', [
+            'form' => $form
+        ]);
     }
 }

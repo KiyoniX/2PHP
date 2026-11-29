@@ -28,7 +28,6 @@ class LivreType extends AbstractType
                 ->add('annee', IntegerType::class,  ['label' => 'Année'])
             ->add('resume', TextareaType::class, [
                 'label' => 'Résumé',
-                'required' => false,
             ])
             ->add('categorie', EntityType::class, [
                 'class' => Categorie::class,
