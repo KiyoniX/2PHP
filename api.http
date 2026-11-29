@@ -1,0 +1,97 @@
+# Lancer les requêtes dans l'ordre : la création garde l'id du livre pour les suivantes.
+# categorieId doit être l'id d'une catégorie existante.
+@base = http://127.0.0.1:8000/api/livres
+@categorieId = 2
+
+### Liste des livres (200)
+GET {{base}}
+
+### Création d'un livre (201)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "titre": "Le Petit Prince",
+  "auteur": "Antoine de Saint-Exupéry",
+  "annee": 1943,
+  "resume": "Un aviateur rencontre un petit prince.",
+  "categorie": {{categorieId}}
+}
+
+> {%
+    client.global.set("livreId", response.body.id);
+%}
+
+### Création avec des champs vides (400)
+POST {{base}}
+Content-Type: application/json
+
+{}
+
+### Création avec une année trop ancienne (400)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "titre": "Trop vieux",
+  "auteur": "Inconnu",
+  "annee": 1449,
+  "categorie": {{categorieId}}
+}
+
+### Création avec une catégorie inexistante (400)
+POST {{base}}
+Content-Type: application/json
+
+{
+  "titre": "Sans catégorie",
+  "auteur": "Inconnu",
+  "annee": 2000,
+  "categorie": 9999
+}
+
+### Détail d'un livre (200)
+GET {{base}}/{{livreId}}
+
+### Détail d'un livre inexistant (404)
+GET {{base}}/9999
+
+### Modification d'un livre (200)
+PUT {{base}}/{{livreId}}
+Content-Type: application/json
+
+{
+  "titre": "Le Petit Prince (modifié)",
+  "auteur": "Antoine de Saint-Exupéry",
+  "annee": 1946,
+  "resume": null,
+  "categorie": {{categorieId}}
+}
+
+### Modification avec un titre vide (400)
+PUT {{base}}/{{livreId}}
+Content-Type: application/json
+
+{
+  "titre": "",
+  "auteur": "Antoine de Saint-Exupéry",
+  "annee": 1946,
+  "categorie": {{categorieId}}
+}
+
+### Modification d'un livre inexistant (404)
+PUT {{base}}/9999
+Content-Type: application/json
+
+{
+  "titre": "Test",
+  "auteur": "Test",
+  "annee": 2000,
+  "categorie": {{categorieId}}
+}
+
+### Suppression d'un livre (204)
+DELETE {{base}}/{{livreId}}
+
+### Suppression d'un livre déjà supprimé (404)
+DELETE {{base}}/{{livreId}}
