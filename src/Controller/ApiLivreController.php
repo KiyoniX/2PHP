@@ -72,6 +72,31 @@ class ApiLivreController extends AbstractController
         return $this->json($this->livreVersTableau($livre), 201);
     }
 
+    #[Route('/{id}', name: 'api_livre_update', requirements: ['id' => '\d+'], methods: ['PUT'])]
+    public function update(int $id, Request $request, LivreRepository $livreRepository, CategorieRepository $categorieRepository, ValidatorInterface $validator, EntityManagerInterface $entityManager): JsonResponse
+    {
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            return $this->json(['erreur' => 'Livre introuvable.'], 404);
+        }
+
+        $donnees = json_decode($request->getContent(), true);
+        if (!is_array($donnees)) {
+            return $this->json(['erreur' => 'JSON invalide.'], 400);
+        }
+
+        $this->remplirLivre($livre, $donnees, $categorieRepository);
+
+        $erreurs = $this->listeErreurs($livre, $validator);
+        if ($erreurs) {
+            return $this->json(['erreurs' => $erreurs], 400);
+        }
+
+
+        $entityManager->flush();
+        return $this->json($this->livreVersTableau($livre), 200);
+    }
+
 
     #[Route('/{id}', name: 'api_livre_delete', requirements: ['id' => '\d+'], methods: ['DELETE'])]
     public function delete(int $id, LivreRepository $livreRepository, EntityManagerInterface $entityManager): JsonResponse
