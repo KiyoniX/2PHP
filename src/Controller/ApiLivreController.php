@@ -34,4 +34,15 @@ class ApiLivreController extends AbstractController
 
         return $this->json($resultat);
     }
+
+    #[Route('/{id}', name: 'api_livre_show', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function show(int $id, LivreRepository $livreRepository): JsonResponse
+    {
+        $livre = $livreRepository->find($id);
+        if (!$livre) {
+            return $this->json(['erreur' => 'Livre introuvable.'], 404);
+        }
+
+        return $this->json($this->livreVersTableau($livre), 200);
+    }
 }
