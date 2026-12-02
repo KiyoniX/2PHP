@@ -35,3 +35,13 @@ Réponse (201) :
 ```
 
 Tests de l'API dans `api.http` (adapter `categorieId`).
+
+## Pages
+
+| Page | Route |
+|---|---|
+| Liste des livres | /livres |
+| Détail d'un livre | /livres/{id} |
+| Nouveau livre | /livres/nouveau |
+| Modifier un livre | /livres/{id}/modifier |
+| Nouvelle catégorie | /categories/nouvelle |
